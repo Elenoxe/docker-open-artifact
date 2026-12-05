@@ -25,7 +25,7 @@ jobs:
             REF=$(gh release view -R openartifactsai/open-artifacts --json tagName -q .tagName)
           fi
           echo "ref=$REF" >> "$GITHUB_OUTPUT"
-          echo "image=ghcr.io/${GITHUB_REPOSITORY_OWNER,,}/open-artifact" >> "$GITHUB_OUTPUT"
+          echo "image=ghcr.io/${GITHUB_REPOSITORY_OWNER,,}/open-artifacts" >> "$GITHUB_OUTPUT"
 
       - uses: actions/checkout@v7
         with:
