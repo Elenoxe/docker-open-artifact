@@ -22,14 +22,14 @@ jobs:
           REF: ${{ inputs.ref }}
         run: |
           if [ -z "$REF" ]; then
-            REF=$(gh release view -R JimLiu/open-artifact --json tagName -q .tagName)
+            REF=$(gh release view -R openartifactsai/open-artifacts --json tagName -q .tagName)
           fi
           echo "ref=$REF" >> "$GITHUB_OUTPUT"
           echo "image=ghcr.io/${GITHUB_REPOSITORY_OWNER,,}/open-artifact" >> "$GITHUB_OUTPUT"
 
       - uses: actions/checkout@v7
         with:
-          repository: JimLiu/open-artifact
+          repository: openartifactsai/open-artifacts
           ref: ${{ steps.v.outputs.ref }}
 
       - uses: docker/setup-buildx-action@v4
